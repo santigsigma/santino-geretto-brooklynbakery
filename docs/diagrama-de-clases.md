@@ -10,6 +10,10 @@ classDiagram
         +string apellido
         +string telefono
         +string email
+        +string password
+        +string rol
+        +registrarse()
+        +iniciarSesion()
         +realizarPedido()
         +verPedidos()
     }

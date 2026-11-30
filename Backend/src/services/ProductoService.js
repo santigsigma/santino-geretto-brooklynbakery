@@ -1,4 +1,5 @@
 import productoRepository from "../repositories/ProductoRepository.js";
+import categoriaService from "./CategoriaService.js";
 import { BadRequestError, ConflictError, NotFoundError } from "../exceptions/AppError.js";
 import { Messages } from "../enums/Messages.js";
 
@@ -38,6 +39,12 @@ class ProductoService {
         return productoRepository.delete(id);
     }
 
+    adjustStock(id, delta) {
+        const producto = this.getById(id);
+
+        return productoRepository.setStock(id, producto.stock + delta);
+    }
+
     validate(data) {
         const { nombre, descripcion, precio, stock, idCategoria } = data ?? {};
 
@@ -50,6 +57,10 @@ class ProductoService {
 
         if (!nombreValido || !descripcionValida || !precioValido || !stockValido || !categoriaValida) {
             throw new BadRequestError(Messages.INVALID_DATA);
+        }
+
+        if (idCategoria !== undefined && !categoriaService.exists(idCategoria)) {
+            throw new BadRequestError(Messages.CATEGORY_NOT_FOUND);
         }
     }
 

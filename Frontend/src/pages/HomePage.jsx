@@ -4,11 +4,16 @@ import logo from "../assets/logo.jpg";
 import ubicacion from "../assets/ubicacion.jpg";
 import delivery from "../assets/delivery.jpg";
 import catering from "../assets/catering.jpg";
-import { categorias } from "../utils/categorias.js";
+import { useAuth } from "../context/AuthContext.jsx";
+import useCategorias from "../hooks/useCategorias.js";
+import { getCategoriaImagen } from "../utils/categorias.js";
 
 const locales = ["Belgrano", "Palermo", "Olivos", "Munro", "OM", "San Isidro", "Devoto"];
 
 function HomePage() {
+    const { user } = useAuth();
+    const categorias = useCategorias();
+
     return (
         <>
             <section className="hero">
@@ -22,16 +27,21 @@ function HomePage() {
                 <p className="hero__eyebrow">Coffee, pastelería y panadería</p>
                 <h1>Tu ritual del día</h1>
                 <p className="hero__text">
-                    Administrá el catálogo de productos de Brooklyn: consultá el stock, cargá novedades y mantené los
-                    precios al día.
+                    Elegí tus productos favoritos, armá tu carrito y confirmá tu compra desde acá.
                 </p>
                 <div className="hero__actions">
-                    <Link to="/productos" className="btn btn--primary">
-                        Ver productos
+                    <Link to="/tienda" className="btn btn--primary">
+                        Ir a la tienda
                     </Link>
-                    <Link to="/productos/nuevo" className="btn btn--secondary">
-                        Agregar producto
-                    </Link>
+                    {user ? (
+                        <Link to="/pedidos" className="btn btn--secondary">
+                            Mis pedidos
+                        </Link>
+                    ) : (
+                        <Link to="/registro" className="btn btn--secondary">
+                            Crear cuenta
+                        </Link>
+                    )}
                 </div>
             </section>
 
@@ -39,7 +49,11 @@ function HomePage() {
                 <h2 id="categorias-titulo">Categorías</h2>
                 <div className="card-grid">
                     {categorias.map((categoria) => (
-                        <FeatureCard key={categoria.id} image={categoria.imagen} title={categoria.nombre} />
+                        <FeatureCard
+                            key={categoria.id}
+                            image={getCategoriaImagen(categoria.id)}
+                            title={categoria.nombre}
+                        />
                     ))}
                 </div>
             </section>

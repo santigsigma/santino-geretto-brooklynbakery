@@ -3,9 +3,10 @@ import { Link } from "react-router-dom";
 import Button from "./Button.jsx";
 import FormField from "./FormField.jsx";
 import { emptyProducto, toProductoPayload, validateProducto } from "../utils/validators.js";
-import { categorias } from "../utils/categorias.js";
+import useCategorias from "../hooks/useCategorias.js";
 
 function ProductoForm({ initialValues = emptyProducto, submitLabel, onSubmit }) {
+    const categorias = useCategorias();
     const [values, setValues] = useState(initialValues);
     const [errors, setErrors] = useState({});
     const [saving, setSaving] = useState(false);

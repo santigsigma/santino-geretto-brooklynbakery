@@ -1,7 +1,16 @@
 import { useEffect, useRef } from "react";
 import Button from "./Button.jsx";
 
-function ConfirmDialog({ open, title, message, confirmLabel = "Confirmar", loading = false, onConfirm, onCancel }) {
+function ConfirmDialog({
+    open,
+    title,
+    message,
+    confirmLabel = "Confirmar",
+    cancelLabel = "Cancelar",
+    loading = false,
+    onConfirm,
+    onCancel
+}) {
     const dialogRef = useRef(null);
 
     useEffect(() => {
@@ -20,7 +29,7 @@ function ConfirmDialog({ open, title, message, confirmLabel = "Confirmar", loadi
             <p>{message}</p>
             <div className="dialog__actions">
                 <Button variant="secondary" onClick={onCancel} disabled={loading}>
-                    Cancelar
+                    {cancelLabel}
                 </Button>
                 <Button variant="danger" onClick={onConfirm} loading={loading}>
                     {confirmLabel}

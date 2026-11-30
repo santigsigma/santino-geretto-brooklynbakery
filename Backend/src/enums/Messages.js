@@ -1,8 +1,20 @@
 export const Messages = Object.freeze({
     PRODUCT_NOT_FOUND: "El producto no existe.",
+    CATEGORY_NOT_FOUND: "La categoría no existe.",
+    ORDER_NOT_FOUND: "El pedido no existe.",
     INVALID_DATA: "Los datos enviados son inválidos.",
     INVALID_ID: "El id enviado es inválido.",
     DUPLICATED_RESOURCE: "El recurso ya existe.",
+    EMAIL_ALREADY_REGISTERED: "El email ya está registrado.",
+    INVALID_EMAIL: "El email ingresado no es válido.",
+    WEAK_PASSWORD: "La contraseña debe tener al menos 6 caracteres.",
+    INVALID_CREDENTIALS: "El email o la contraseña son incorrectos.",
+    UNAUTHORIZED: "Tenés que iniciar sesión para realizar esta acción.",
+    INVALID_TOKEN: "La sesión es inválida o expiró. Volvé a iniciar sesión.",
+    FORBIDDEN: "No tenés permisos para realizar esta acción.",
+    EMPTY_ORDER: "El pedido no tiene productos.",
+    INSUFFICIENT_STOCK: "No hay stock suficiente",
+    ORDER_ALREADY_CANCELLED: "El pedido ya fue cancelado.",
     ROUTE_NOT_FOUND: "La ruta solicitada no existe.",
     INTERNAL_ERROR: "Ocurrió un error interno en el servidor."
 });

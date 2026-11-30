@@ -1,24 +1,27 @@
 import { Link } from "react-router-dom";
 import Button from "./Button.jsx";
 import { formatPrice } from "../utils/formatters.js";
-import { getCategoria } from "../utils/categorias.js";
+import { getCategoriaImagen } from "../utils/categorias.js";
+import useCategorias from "../hooks/useCategorias.js";
 
-function CategoriaCell({ idCategoria }) {
-    const categoria = getCategoria(idCategoria);
-
+function CategoriaCell({ categoria }) {
     if (!categoria) {
         return "Sin categoría";
     }
 
+    const imagen = getCategoriaImagen(categoria.id);
+
     return (
         <span className="category">
-            <img src={categoria.imagen} alt="" width="32" height="32" />
+            {imagen && <img src={imagen} alt="" width="32" height="32" />}
             {categoria.nombre}
         </span>
     );
 }
 
 function ProductoTable({ productos, onDelete }) {
+    const categorias = useCategorias();
+
     return (
         <div className="table-wrapper">
             <table className="table">
@@ -42,7 +45,9 @@ function ProductoTable({ productos, onDelete }) {
                         <tr key={producto.id}>
                             <th scope="row">{producto.nombre}</th>
                             <td>
-                                <CategoriaCell idCategoria={producto.idCategoria} />
+                                <CategoriaCell
+                                    categoria={categorias.find((categoria) => categoria.id === producto.idCategoria)}
+                                />
                             </td>
                             <td>{producto.descripcion || "Sin descripción"}</td>
                             <td className="numeric">{formatPrice(producto.precio)}</td>

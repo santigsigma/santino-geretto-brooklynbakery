@@ -55,3 +55,42 @@ export function fromProducto(producto) {
         idCategoria: producto.idCategoria === undefined ? "" : String(producto.idCategoria)
     };
 }
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MIN_PASSWORD_LENGTH = 6;
+
+export const emptyLogin = { email: "", password: "" };
+
+export const emptyRegistro = { nombre: "", apellido: "", telefono: "", email: "", password: "" };
+
+export function validateLogin(values) {
+    const errors = {};
+
+    if (!EMAIL_REGEX.test(values.email.trim())) {
+        errors.email = "Ingresá un email válido.";
+    }
+
+    if (values.password === "") {
+        errors.password = "Ingresá tu contraseña.";
+    }
+
+    return errors;
+}
+
+export function validateRegistro(values) {
+    const errors = validateLogin(values);
+
+    if (values.nombre.trim() === "") {
+        errors.nombre = "El nombre es obligatorio.";
+    }
+
+    if (values.apellido.trim() === "") {
+        errors.apellido = "El apellido es obligatorio.";
+    }
+
+    if (values.password !== "" && values.password.length < MIN_PASSWORD_LENGTH) {
+        errors.password = `La contraseña debe tener al menos ${MIN_PASSWORD_LENGTH} caracteres.`;
+    }
+
+    return errors;
+}

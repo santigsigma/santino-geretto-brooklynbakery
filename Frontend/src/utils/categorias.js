@@ -3,13 +3,13 @@ import pasteleria from "../assets/pasteleria.jpg";
 import galletitas from "../assets/galletitas.jpg";
 import cafe from "../assets/cafe.jpg";
 
-export const categorias = [
-    { id: 1, nombre: "Panadería", imagen: panaderia },
-    { id: 2, nombre: "Pastelería", imagen: pasteleria },
-    { id: 3, nombre: "Galletitas", imagen: galletitas },
-    { id: 4, nombre: "Café y bebidas", imagen: cafe }
-];
+const imagenesPorCategoria = {
+    1: panaderia,
+    2: pasteleria,
+    3: galletitas,
+    4: cafe
+};
 
-export function getCategoria(id) {
-    return categorias.find((categoria) => categoria.id === id);
+export function getCategoriaImagen(idCategoria) {
+    return imagenesPorCategoria[idCategoria];
 }
