@@ -79,7 +79,7 @@ function ProductosPage() {
 
     return (
         <>
-            <PageHeader title="Productos" description="Catálogo de la panadería.">
+            <PageHeader title="Productos" description="Catálogo de Brooklyn Coffee & Bakery.">
                 <Link to="/productos/nuevo" className="btn btn--primary">
                     Nuevo producto
                 </Link>

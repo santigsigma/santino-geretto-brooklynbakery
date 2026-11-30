@@ -10,8 +10,11 @@ function Layout() {
             <header className="site-header">
                 <div className="container site-header__inner">
                     <Link to="/" className="brand">
-                        <img src={logo} alt="" width="40" height="40" />
-                        <span>Brooklyn Bakery</span>
+                        <img src={logo} alt="" width="48" height="48" />
+                        <span className="brand__text">
+                            <span className="brand__name">Brooklyn</span>
+                            <span className="brand__tag">Coffee &amp; Bakery</span>
+                        </span>
                     </Link>
                     <nav aria-label="Navegación principal">
                         <ul className="nav-list">
@@ -32,7 +35,12 @@ function Layout() {
             </main>
             <footer className="site-footer">
                 <div className="container">
-                    <p>Brooklyn Bakery · Panadería y pastelería</p>
+                    <p>
+                        Brooklyn | Coffee &amp; Bakery ·{" "}
+                        <a href="https://www.instagram.com/brooklynbakery.ar" target="_blank" rel="noreferrer">
+                            @brooklynbakery.ar
+                        </a>
+                    </p>
                 </div>
             </footer>
         </>
