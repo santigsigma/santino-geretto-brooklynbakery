@@ -1,6 +1,22 @@
 import { Link } from "react-router-dom";
 import Button from "./Button.jsx";
 import { formatPrice } from "../utils/formatters.js";
+import { getCategoria } from "../utils/categorias.js";
+
+function CategoriaCell({ idCategoria }) {
+    const categoria = getCategoria(idCategoria);
+
+    if (!categoria) {
+        return "Sin categoría";
+    }
+
+    return (
+        <span className="category">
+            <img src={categoria.imagen} alt="" width="32" height="32" />
+            {categoria.nombre}
+        </span>
+    );
+}
 
 function ProductoTable({ productos, onDelete }) {
     return (
@@ -10,6 +26,7 @@ function ProductoTable({ productos, onDelete }) {
                 <thead>
                     <tr>
                         <th scope="col">Nombre</th>
+                        <th scope="col">Categoría</th>
                         <th scope="col">Descripción</th>
                         <th scope="col" className="numeric">
                             Precio
@@ -24,6 +41,9 @@ function ProductoTable({ productos, onDelete }) {
                     {productos.map((producto) => (
                         <tr key={producto.id}>
                             <th scope="row">{producto.nombre}</th>
+                            <td>
+                                <CategoriaCell idCategoria={producto.idCategoria} />
+                            </td>
                             <td>{producto.descripcion || "Sin descripción"}</td>
                             <td className="numeric">{formatPrice(producto.precio)}</td>
                             <td className="numeric">{producto.stock}</td>

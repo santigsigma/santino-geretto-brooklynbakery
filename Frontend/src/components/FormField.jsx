@@ -1,6 +1,6 @@
-function FormField({ id, label, error, hint, multiline = false, required = false, ...inputProps }) {
+function FormField({ id, label, error, hint, multiline = false, options, required = false, ...inputProps }) {
     const describedBy = [error && `${id}-error`, hint && `${id}-hint`].filter(Boolean).join(" ");
-    const Control = multiline ? "textarea" : "input";
+    const Control = options ? "select" : multiline ? "textarea" : "input";
 
     return (
         <div className="field">
@@ -15,7 +15,18 @@ function FormField({ id, label, error, hint, multiline = false, required = false
                 aria-invalid={Boolean(error)}
                 aria-describedby={describedBy || undefined}
                 {...inputProps}
-            />
+            >
+                {options && (
+                    <>
+                        <option value="">Sin categoría</option>
+                        {options.map((option) => (
+                            <option key={option.value} value={option.value}>
+                                {option.label}
+                            </option>
+                        ))}
+                    </>
+                )}
+            </Control>
             {hint && (
                 <p id={`${id}-hint`} className="field__hint">
                     {hint}

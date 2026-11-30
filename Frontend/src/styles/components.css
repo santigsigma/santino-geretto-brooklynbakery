@@ -189,6 +189,7 @@
     font-weight: 700;
 }
 
+.field select,
 .field input,
 .field textarea {
     padding: 0.55rem 0.7rem;
@@ -199,6 +200,7 @@
     border-radius: var(--radius);
 }
 
+.field select[aria-invalid="true"],
 .field input[aria-invalid="true"],
 .field textarea[aria-invalid="true"] {
     border-color: var(--color-danger);
@@ -283,6 +285,17 @@
 .table__actions {
     display: flex;
     gap: 0.5rem;
+}
+
+.category {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+.category img {
+    border-radius: 50%;
 }
 
 .dialog {

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Button from "./Button.jsx";
 import FormField from "./FormField.jsx";
 import { emptyProducto, toProductoPayload, validateProducto } from "../utils/validators.js";
+import { categorias } from "../utils/categorias.js";
 
 function ProductoForm({ initialValues = emptyProducto, submitLabel, onSubmit }) {
     const [values, setValues] = useState(initialValues);
@@ -77,11 +78,8 @@ function ProductoForm({ initialValues = emptyProducto, submitLabel, onSubmit }) 
                 />
                 <FormField
                     id="idCategoria"
-                    label="Categoría (ID)"
-                    type="number"
-                    min="1"
-                    step="1"
-                    hint="Opcional."
+                    label="Categoría"
+                    options={categorias.map((categoria) => ({ value: categoria.id, label: categoria.nombre }))}
                     value={values.idCategoria}
                     onChange={handleChange}
                     error={errors.idCategoria}
